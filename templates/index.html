@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍎 Daily Nutrition Tracker</h1>
+            <p>Track your daily food intake and monitor your nutrition goals</p>
+        </header>
+
+        <main>
+            <!-- Food Search Section -->
+            <section class="food-search">
+                <h2>Add Food to Your Day</h2>
+                <div class="search-container">
+                    <input type="text" id="foodSearch" placeholder="Search for food (e.g., chicken breast, apple, rice)..." autocomplete="off">
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+            </section>
+
+            <!-- Add Food Form -->
+            <section class="add-food-form" id="addFoodForm" style="display: none;">
+                <h3 id="selectedFoodName">Selected Food</h3>
+                <div class="nutrition-preview" id="nutritionPreview"></div>
+                <div class="quantity-input">
+                    <label for="quantity">Quantity (grams):</label>
+                    <input type="number" id="quantity" value="100" min="1" step="1">
+                    <button id="addFoodBtn" class="btn-primary">Add to Day</button>
+                    <button id="cancelBtn" class="btn-secondary">Cancel</button>
+                </div>
+            </section>
+
+            <!-- Daily Summary -->
+            <section class="daily-summary">
+                <h2>Today's Nutrition Summary</h2>
+                <div class="nutrition-totals" id="nutritionTotals">
+                    <div class="total-card">
+                        <h3>Calories</h3>
+                        <span class="total-value" id="totalCalories">0</span>
+                        <span class="unit">kcal</span>
+                    </div>
+                    <div class="total-card">
+                        <h3>Protein</h3>
+                        <span class="total-value" id="totalProtein">0</span>
+                        <span class="unit">g</span>
+                    </div>
+                    <div class="total-card">
+                        <h3>Carbs</h3>
+                        <span class="total-value" id="totalCarbs">0</span>
+                        <span class="unit">g</span>
+                    </div>
+                    <div class="total-card">
+                        <h3>Fat</h3>
+                        <span class="total-value" id="totalFat">0</span>
+                        <span class="unit">g</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Foods Logged Today -->
+            <section class="foods-logged">
+                <h2>Foods Logged Today</h2>
+                <div id="foodsList" class="foods-list">
+                    <p class="empty-state">No foods logged yet. Start by searching and adding foods above!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
